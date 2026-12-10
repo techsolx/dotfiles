@@ -167,6 +167,14 @@ mkcdir() {
         cd -P -- "$1"
 }
 
+# rename group of files
+rename() {
+    for i in $1*
+        do
+            mv "$i" "${i/$1/$2}"
+    done
+}
+
 # If not running interactively, don't do anything
 [ -z "$PS1" ] && return
 
