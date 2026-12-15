@@ -152,7 +152,7 @@ au BufNewFile BufRead *.json set ft=json syntax=json tabstop=2 shiftwidth=2 soft
 " au BufNewFile BufRead *.json execute '%!python -m json.tool' | w
 
 " :: YAML ::
-au BufNewFile BufRead *.{yaml,yml} set ft=yaml syntax=yaml tabstop=2 shiftwidth=2 softtabstop=2 expandtab indentkeys-=<:>
+au BufNewFile BufRead *.{yaml,yml} set ft=yaml syntax=yaml foldmethod=indent tabstop=2 shiftwidth=2 softtabstop=2 expandtab
 
 " :: jinja ::
 au BufNewFile BufRead *.jinja,*.jinja2 set ft=python syntax=python
