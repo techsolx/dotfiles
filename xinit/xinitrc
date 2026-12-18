@@ -5,11 +5,11 @@
 # Merge custom X resources
 xrdb -merge "${HOME}/.Xresources"
 
+# treat CAPS LOCK like esc
+/usr/bin/setxkbmap -option caps:escape
+
 # Start a terminal emulator in the background
 urxvt -T Terminal &
 
 # Start the window manager
 exec i3
-
-# treat CAPS LOCK like esc
-/usr/bin/setxkbmap -option caps:escape
