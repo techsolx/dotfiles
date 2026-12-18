@@ -3,13 +3,20 @@
 # User's .xinitrc file
 
 # Merge custom X resources
-[[ -f "${HOME}/.Xresources" ]] && xrdb -merge "${HOME}/.Xresources"
+xrdb -merge "${HOME}/.Xresources"
+
+# treat CAPS LOCK like esc
+/usr/bin/setxkbmap -option caps:escape
 
 # Start a terminal emulator in the background
 urxvt -T Terminal &
 
-# Start the window manager
-exec i3
-
-# treat CAPS LOCK like esc
-/usr/bin/setxkbmap -option caps:escape
+# Start the window manager default is i3
+ session=${1:-i3}
+#
+case $session in
+    i3|i3wm           ) exec i3;;
+    xfce|xfce4        ) exec startxfce4;;
+    # No known session, try to run it as command
+    *                 ) exec $1;;
+esac
