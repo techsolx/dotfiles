@@ -3,7 +3,7 @@
 # User's .xinitrc file
 
 # Merge custom X resources
-xrdb -merge "${HOME}/.Xresources"
+[[ -f "${HOME}/.Xresources" ]] && xrdb -merge "${HOME}/.Xresources"
 
 # Start a terminal emulator in the background
 urxvt -T Terminal &
