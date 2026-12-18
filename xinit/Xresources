@@ -25,12 +25,12 @@ URxvt.pointerColorForeground:S_base1
 #define S_green         #859900
 
 ! General
-URxvt.termName:			 screen-256color
+URxvt.termName:          screen-256color
 URxvt.scrollstyle:       plain
 URxvt.loginShell:        true
 URxvt.scrollBar:         false
 URxvt.secondaryScroll:   false
-URxvt.saveLines:         65535
+URxvt.saveLines:         10000
 URxvt.cursorBlink:       false
 URxvt.urgentOnBell:      true
 
@@ -38,20 +38,24 @@ URxvt.urgentOnBell:      true
 ! allow resize of fonts:
 ! git clone git@github.com:simmel/urxvt-resize-font.git ~/$HOME/.urxvt/ext/
 URxvt.perl-lib:        /usr/lib/x86_64-linux-gnu/urxvt/perl/
-URxvt.perl-ext-common: default,matcher,searchable-scrollback,tabbed,resize-font,-tabbed
+URxvt.perl-ext-common: default,matcher,clipboard-osc,font-size,selection-to-clipboard
 
-URxvt.urlLauncher:     /usr/bin/firefox
+URxvt.urlLauncher:     /usr/bin/xdg-open
 URxvt.matcher.button:  1
 
 ! Appearance
 URxvt.font: xft:Inconsolata:size=14:style=Regular
 URxvt.boldFont: xft:Inconsolata:size=14:style=Bold
+URxvt.italicFont:  xft:Bitstream Vera Sans Mono:italic:autohint=true:pixelsize=12
+URxvt.boldItalicFont:  xft:Bitstream Vera Sans Mono:bold:italic:autohint=true:pixelsize=12
 
 !  - pseudo transparency
-URxvt.shading:    30
-URxvt.transparent:false
+URxvt.shading:      30
+URxvt.fading:       30
+URxvt.transparent:  false
+
 ! cut odd chars
-URxvt.cutchars: "()URxvt.,<>[]{}|''"
+URxvt.cutchars:     "()*,<>[]{}|'
 
 ! black dark/light
 URxvt.color0:                S_base02

@@ -11,13 +11,15 @@ dir=~/dotfiles               # dotfiles directory
 bashdir=~/dotfiles/bash      # folders are nested
 gitdir=~/dotfiles/git
 tmuxdir=~/dotfiles/tmux
+urxvtdir=~/dotfiles/urxvt
 vimdir=~/dotfiles/vim        # vim directory careful to ln -s .vim first
 Xinitdir=~/dotfiles/xinit
-olddir=~/dotfiles_old        # old dotfiles backup directory
+olddir=~/old_dotfiles        # old dotfiles backup directory
 bashfiles="bashrc bash_profile bash_aliases inputrc"    # list of files/folders to symlink in homedir
 ctagsfile="ctags"
 gitfiles="gitconfig"
 tmuxfiles="tmux.conf tmux-osx.conf"
+urxvtfiles="urxvt"
 vimfiles="vim vimrc"         # list of files/folders to symlink in homedir
 Xinit="Xresources xinitrc"		# adding Xresources for urxvt enabled systems
 
@@ -37,7 +39,7 @@ echo "...done"
 # move any existing vimfiles in homedir to dotfiles_old directory, then create symlinks
 for file in $vimfiles; do
     echo "Moving any existing dotfiles from ~ to $olddir"
-    mv ~/.$file ~/dotfiles_old/
+    mv ~/.$file ~$olddir/
     echo "Creating symlink to $file in home directory."
     ln -s $dir/$file ~/.$file
 done
@@ -45,7 +47,7 @@ done
 # move any existing Xinit in homedir to dotfiles_old directory, then create symlinks
 for file in $Xinit; do
     echo "Moving any existing dotfiles from ~ to $olddir"
-    mv ~/.$file ~/dotfiles_old/
+    mv ~/.$file ~$olddir/
     echo "Creating symlink to $file in home directory."
     ln -s $Xinitdir/$file ~/.$file
 done
@@ -53,7 +55,7 @@ done
 # move any existing bashfiles in homedir to dotfiles_old directory, then create symlinks
 for file in $bashfiles; do
     echo "Moving any existing dotfiles from ~ to $olddir"
-    mv ~/.$file ~/dotfiles_old/
+    mv ~/.$file ~$olddir/
     echo "Creating symlink to $file in home directory."
     ln -s $bashdir/$file ~/.$file
 done
@@ -61,7 +63,7 @@ done
 # tmux files
 for file in $tmuxfiles; do
     echo "Moving any existing dotfiles from ~ to $olddir"
-    mv ~/.$file ~/dotfiles_old/
+    mv ~/.$file ~$olddir/
     echo "Creating symlink to $file in home directory."
     ln -s $tmuxdir/$file ~/.$file
 done
@@ -69,15 +71,23 @@ done
 # git files
 for file in $gitfiles; do
     echo "Moving any existing dotfiles from ~ to $olddir"
-    mv ~/.$file ~/dotfiles_old/
+    mv ~/.$file ~$olddir/
     echo "Creating symlink to $file in home directory."
     ln -s $gitdir/$file ~/.$file
+done
+
+# urxvt files
+for file in $urxvtfiles; do
+    echo "Moving any existing dotfiles from ~ to $olddir"
+    mv ~/.$file ~$olddir/
+    echo "Creating symlink to $file in home directory."
+    ln -s $urxvtdir/ext ~/.$file
 done
 
 # Now do ctags the long way
 for file in $ctagsfile; do
     echo "Moving any existing dotfiles from ~ to $olddir"
-    mv ~/.$file ~/dotfiles_old/
+    mv ~/.$file ~$olddir/
     echo "Creating symlink to $file in home directory."
     ln -s $dir/$file ~/.$file
 done
