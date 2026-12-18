@@ -1,0 +1,19 @@
+version: 2.1
+
+jobs:
+  publish:
+    docker:
+      - image: cimg/node:22.14
+    steps:
+      - checkout
+      - run:
+          name: Version to github
+          command: |
+            export NPM_ID_TOKEN=$(circleci run oidc get --claims '{"aud": "npm:registry.npmjs.org"}')
+            npx semantic-release # <- The Run Commnand, instead of `npm publish`
+
+workflows:
+  publish:
+    jobs:
+      - publish:
+          filters: pipeline.git.branch == "main" # only run the publish job on the main branch
