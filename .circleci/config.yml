@@ -6,7 +6,6 @@ jobs:
     docker:
       - image: cimg/node:current
     steps:
-      - checkout
       - run:
           name: Set up keys
           command: |
@@ -15,6 +14,7 @@ jobs:
             echo 'echo ${SSL_PASSPHRASE}' > /tmp/askpass && chmod +x /tmp/askpass
             eval "$(ssh-agent -s)"
             DISPLAY=":0.0" SSH_ASKPASS="/tmp/askpass" setsid ssh-add /tmp/git_deploy_key </dev/null
+      - checkout
       - run:
           name: Run semantic-release
           command: npx semantic-release
