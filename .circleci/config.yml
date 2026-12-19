@@ -16,11 +16,8 @@ jobs:
             eval "$(ssh-agent -s)"
             DISPLAY=":0.0" SSH_ASKPASS="/tmp/askpass" setsid ssh-add /tmp/git_deploy_key </dev/null
       - run:
-        name: Install packages
-        command: npm install semantic-release/npm @semantic-release/changelog
-      - run:
           name: Run semantic-release
-          run: npx --package semantic-release --package conventional-changelog-conventionalcommits semantic-release
+          run: npx -p semantic-release -p conventional-changelog-conventionalcommits semantic-release
 workflows:
   update-version:
     jobs:
