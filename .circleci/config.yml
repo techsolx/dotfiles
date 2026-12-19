@@ -17,7 +17,7 @@ jobs:
             DISPLAY=":0.0" SSH_ASKPASS="/tmp/askpass" setsid ssh-add /tmp/git_deploy_key </dev/null
       - run:
           name: Run semantic-release
-          run: npx -p semantic-release -p conventional-changelog-conventionalcommits semantic-release
+          command: npx -p semantic-release -p conventional-changelog-conventionalcommits semantic-release
 workflows:
   update-version:
     jobs:
