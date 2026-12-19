@@ -24,4 +24,4 @@ workflows:
   update-version:
     jobs:
       - update-version:
-          filters: pipeline.git.branch == "main"
+          filters: pipeline.git.branch == "main" or pipeline.git.branch starts-with "integration-"
