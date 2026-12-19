@@ -1,20 +1,25 @@
-version: '2.1'
+version: "2.1"
 orbs:
-  node: circleci/node@7.1.1
+  node: circleci/node@7.3.0
 jobs:
   update-version:
     docker:
-      - image: 'cimg/node:current'
-        auth:
-          username: $DOCKERHUB_USER
-          password: $DOCKERHUB_PASSWORD
+      - image: cimg/node:current
     steps:
+      - run:
+          name: Set up keys
+          command: |
+            openssl aes-256-cbc -d -K $REPO_ENC_KEY -iv $REPO_ENC_IV -in git_deploy_key.enc -out /tmp/git_deploy_key
+            chmod 600 /tmp/git_deploy_key
+            echo 'echo ${SSL_PASSPHRASE}' > /tmp/askpass && chmod +x /tmp/askpass
+            eval "$(ssh-agent -s)"
+            DISPLAY=":0.0" SSH_ASKPASS="/tmp/askpass" setsid ssh-add /tmp/git_deploy_key </dev/null
       - checkout
-      - run: npm install semantic-release/npm @semantic-release/changelog @semantic-release/git
-      - run: npx semantic-release --branches main
+      - run:
+          name: Run semantic-release
+          command: npx semantic-release
 workflows:
-  versioning:
+  update-version:
     jobs:
       - update-version:
-          context:
-            - circleci
+          filters: pipeline.git.branch == "main"
